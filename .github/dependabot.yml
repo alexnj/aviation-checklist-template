@@ -1,0 +1,11 @@
+# Proposes each new release of the checklist compiler as a PR. The build
+# pins it to a release's full commit, with the release's tag in a comment;
+# Dependabot updates both.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    allow:
+      - dependency-name: alexnj/aviation-checklist-compiler-action
