@@ -25,6 +25,33 @@ Compiled EFIS artifacts can be found on the [Releases](https://github.com/alexnj
 
 For modifying or authoring new checklists, I highly recommend [EFIS editor](https://rdamazio.github.io/efis-editor/). It can load the JSON checklists and you can export them into any of the supported formats, or as JSON again to commit back to the repo.
 
+## Sidecars
+
+A checklist can have a sidecar: a JSON file next to it, with the same name
+and `.sidecar.json` at the end. For example,
+`checklists/Cessna/182Q/C182Q-Alex.json` has
+[`C182Q-Alex.sidecar.json`](checklists/Cessna/182Q/C182Q-Alex.sidecar.json).
+The sidecar holds what the checklist format has no field for: the layout of
+the 4-column PDF, and the memory checklists.
+EFIS editor doesn't read it, so edit it by hand. A checklist without a
+sidecar builds as before.
+
+| Key           | What it does |
+| ------------- | ------------ |
+| `4col.blocks` | Lays out a checklist of the 4-column PDF in another style. For example, `{"V Speeds": {"style": "table"}}` draws a checklist whose title starts with "V Speeds" as a table of speeds. |
+| `4col.logo`   | An image for the 4-column PDF's page-1 header, beside the title: a PNG or JPEG, given by its path from the sidecar's folder. |
+| `memory`      | The checklists to fly from memory, by title, such as `["Engine Fire In Flight"]`. Each format marks them with ★, or with `*` on avionics, which can't show ★. |
+
+The build fails, and names the sidecar, when a sidecar names a checklist
+or a file that isn't there. So a typo, or a checklist you renamed, doesn't
+pass unnoticed.
+
+The example sidecar has `memory` alone. Its checklist has no "V Speeds"
+checklist, so it has no `4col.blocks`, and it has no logo.
+
+The [compiler's README](https://github.com/alexnj/aviation-checklist-compiler-action#sidecar-files)
+describes every key in full.
+
 ## Disclaimer
 
 > [!IMPORTANT]

@@ -1,0 +1,10 @@
+{
+  "memory": [
+    "Engine Failure During T/O Roll",
+    "Engine Failure After Takeoff",
+    "Engine Failure In Flight-Restart",
+    "Forced Landing",
+    "Engine Fire In Flight",
+    "Electrical / Cabin Fire"
+  ]
+}
