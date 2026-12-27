@@ -6,6 +6,12 @@ on:
       - main
   pull_request:
 
+permissions:
+  actions: write
+  contents: write
+  issues: write
+  pull-requests: write
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -16,3 +22,5 @@ jobs:
 
       - name: Compile checklists
         uses: alexnj/aviation-checklist-compiler-action@347af48ff1a261917319d88dd1c6777d40c57a26 # v1.2.1
+        with:
+          comment_on_pr: ${{ github.actor != 'dependabot[bot]' }}
