@@ -21,6 +21,6 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Compile checklists
-        uses: alexnj/aviation-checklist-compiler-action@347af48ff1a261917319d88dd1c6777d40c57a26 # v1.2.1
+        uses: alexnj/aviation-checklist-compiler-action@ed07b1319ca8458e096327d2b124d6fb030ca0cb # v1.2.5
         with:
           comment_on_pr: ${{ github.actor != 'dependabot[bot]' }}
