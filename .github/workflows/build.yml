@@ -19,6 +19,35 @@ jobs:
     steps:
       - name: Checkout current repository
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # the whole history, to count each checklist's revisions
+
+      - name: Set build stamp
+        run: echo "BUILD_STAMP=Build ${GITHUB_RUN_NUMBER} (${GITHUB_SHA::7}) $(date -u +'%Y-%m-%d %H:%MZ')" >> "$GITHUB_ENV"
+
+      - name: Stamp revision, date and build into each checklist
+        run: |
+          find checklists -name '*.json' ! -name '*.sidecar.json' -print0 |
+          while IFS= read -r -d '' f; do
+            # Rev N counts the commits that touched the checklist or its sidecar;
+            # the date is the last one's.
+            paths=("$f"); sidecar="${f%.json}.sidecar.json"
+            [ -f "$sidecar" ] && paths+=("$sidecar")
+            n=$(git rev-list --count HEAD -- "${paths[@]}")
+            d=$(git log -1 --format=%cs -- "${paths[@]}")
+            # The stamp goes after the copyright, and as a note atop "Preflight
+            # Inspection" for formats with no header. The 4-column PDF prints the
+            # copyright in its header, so it leaves out a note that repeats it.
+            jq --arg n "$n" --arg d "$d" --arg s "$BUILD_STAMP" '
+              ("Rev " + $n + " (" + $d + ") · " + $s) as $rev
+              | .metadata.copyrightInfo = ([(.metadata.copyrightInfo // "" | select(. != "")), $rev] | join(" · "))
+              | .metadata.copyrightInfo as $stamp
+              | .groups |= map(.checklists |= map(
+                  if .title == "Preflight Inspection" then
+                    .items = [{type: "ITEM_NOTE", prompt: $stamp}] + .items
+                  else . end))' "$f" > "$f.tmp"
+            mv "$f.tmp" "$f"
+          done
 
       - name: Compile checklists
         uses: alexnj/aviation-checklist-compiler-action@ed07b1319ca8458e096327d2b124d6fb030ca0cb # v1.2.5
