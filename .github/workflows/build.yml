@@ -50,6 +50,6 @@ jobs:
           done
 
       - name: Compile checklists
-        uses: alexnj/aviation-checklist-compiler-action@ed07b1319ca8458e096327d2b124d6fb030ca0cb # v1.2.5
+        uses: alexnj/aviation-checklist-compiler-action@5f95c9372c642da7a1e7f426cec046626953cfb7 # v1.2.8
         with:
           comment_on_pr: ${{ github.actor != 'dependabot[bot]' }}
