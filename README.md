@@ -25,6 +25,18 @@ Compiled EFIS artifacts can be found on the [Releases](https://github.com/alexnj
 
 For modifying or authoring new checklists, I highly recommend [EFIS editor](https://rdamazio.github.io/efis-editor/). It can load the JSON checklists and you can export them into any of the supported formats, or as JSON again to commit back to the repo.
 
+## Revision stamps
+
+Each build stamps every checklist with how current it is, so a printed or
+loaded copy says which version it is. The stamp,
+`Rev N (date) · Build <run> (<commit>) <time>`, goes in the checklist's
+copyright (`copyrightInfo`), after the copyright when it has one. N is the
+number of commits that changed the checklist or its sidecar, and the date is
+the last one's. The 4-column PDF prints it under the header. A checklist
+titled "Preflight Inspection" also gets it as a note at its top, for the
+formats that show no copyright. The files in `checklists/` stay as they are:
+only the build's output is stamped.
+
 ## Sidecars
 
 A checklist can have a sidecar: a JSON file next to it, with the same name
